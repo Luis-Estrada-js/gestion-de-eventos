@@ -1,3 +1,9 @@
+import {
+  hashearContrasena,
+  verificarContrasena,
+  necesitaActualizarse,
+  versionActual,
+} from '../utils/contrasena.js';
 import bcrypt from 'bcryptjs';
 import { pool } from '../config/db.js';
 
@@ -27,18 +33,37 @@ export async function login(req, res) {
 
     const [filas] = await pool.execute(
       `SELECT ID AS id, NOMBRE AS nombre, APELLIDOS AS apellidos, CORREO AS correo,
-              CONTRASENA_HASH AS hash, ROL AS rol, ACTIVO AS activo
+              CONTRASENA_HASH AS hash, VERSION_PEPPER AS version, ROL AS rol, ACTIVO AS activo
        FROM usuarios WHERE CORREO = ? LIMIT 1`,
       [correo]
     );
     const usuario = filas[0];
 
-    const coincide = await bcrypt.compare(contrasena, usuario?.hash ?? HASH_FALSO);
+    // Siempre se compara, exista o no el usuario, para que la respuesta tarde igual.
+    const coincide = await verificarContrasena(
+      contrasena,
+      usuario ? usuario.hash : HASH_FALSO,
+      usuario ? usuario.version : versionActual()
+    );
     if (!usuario || !coincide) {
       return res.status(401).json({ mensaje: 'Correo o contraseña incorrectos.' });
     }
     if (!usuario.activo) {
       return res.status(403).json({ mensaje: 'Tu cuenta está desactivada. Contacta a un administrador.' });
+    }
+
+    // Rotación de pimienta: si el hash usa una versión anterior, se recalcula con la actual.
+    // Un fallo aquí nunca debe impedir el inicio de sesión.
+    if (necesitaActualizarse(usuario.version)) {
+      try {
+        const nuevo = await hashearContrasena(contrasena);
+        await pool.execute(
+          'UPDATE usuarios SET CONTRASENA_HASH = ?, VERSION_PEPPER = ? WHERE ID = ?',
+          [nuevo.hash, nuevo.version, usuario.id]
+        );
+      } catch (err) {
+        console.error('No se pudo actualizar el hash de la contraseña:', err);
+      }
     }
 
     await pool.execute('UPDATE usuarios SET ULTIMO_ACCESO = NOW() WHERE ID = ?', [usuario.id]);
@@ -82,13 +107,13 @@ export async function registro(req, res) {
       return res.status(400).json({ mensaje: 'La contraseña debe tener entre 8 y 72 caracteres.' });
     }
 
-    const hash = await bcrypt.hash(contrasena, 10);
+    const { hash, version } = await hashearContrasena(contrasena);
 
     // El rol NUNCA viene del formulario: todo registro público es "usuario".
     await pool.execute(
-      `INSERT INTO usuarios (NOMBRE, APELLIDOS, CORREO, CONTRASENA_HASH, ROL, TELEFONO)
-       VALUES (?, ?, ?, ?, 'usuario', ?)`,
-      [nombre, apellidos, correo, hash, telefono || null]
+      `INSERT INTO usuarios (NOMBRE, APELLIDOS, CORREO, CONTRASENA_HASH, VERSION_PEPPER, ROL, TELEFONO)
+       VALUES (?, ?, ?, ?, ?, 'usuario', ?)`,
+      [nombre, apellidos, correo, hash, version, telefono || null]
     );
 
     res.status(201).json({ mensaje: 'Cuenta creada. Ya puedes iniciar sesión.' });

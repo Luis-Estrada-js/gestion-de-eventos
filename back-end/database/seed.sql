@@ -4,5 +4,5 @@
 USE gestion_eventos;
 
 INSERT IGNORE INTO usuarios (NOMBRE, APELLIDOS, CORREO, CONTRASENA_HASH, ROL) VALUES
-('Ana', 'Administradora', 'admin@eventos.test', '$2b$10$4ePJziMlvVbDwMsrFw6o7upga8G8OSVFn2DO/MZRq/m9bf9VgbkWu', 'administrador'),
-('Uriel', 'Usuario', 'usuario@eventos.test', '$2b$10$JMJlh1Q8TPYgNhZA04oA8Ot7JLZcXFF8oBrbqBoLCgJpYRmQD7toa', 'usuario');
+('Ana', 'Administradora', 'admin@eventos.test', '$2b$10$iIhTuUVs9MnG3JwoxecXwObKUTnhmhcbjqfk3bFuw.SIX5eUdT64y', 'administrador'),
+('Uriel', 'Usuario', 'usuario@eventos.test', '$2b$10$hGaL4lPdTjYwApPDLxVPV.4QZZ7mjoIlruEfenR84zieAMXRxJucq', 'usuario');
