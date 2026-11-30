@@ -7,6 +7,7 @@ import Login from './screens/Login';
 import Registro from './screens/Registro';
 import Solicitudes from './screens/users/Solicitudes';
 import Cobertura from './screens/admins/Cobertura';
+import Reportes from './screens/admins/Reportes';
 
 // "/" manda a cada quien a donde le corresponde.
 function Inicio() {
@@ -30,6 +31,10 @@ export default function App() {
       <Route
         path="/cobertura"
         element={<RutaProtegida roles={['administrador']}><Cobertura /></RutaProtegida>}
+      />
+      <Route
+        path="/reportes"
+        element={<RutaProtegida roles={['administrador']}><Reportes /></RutaProtegida>}
       />
 
       <Route path="*" element={<Navigate to="/" replace />} />

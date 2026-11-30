@@ -5,6 +5,9 @@ import express from 'express';
 import cors from 'cors';
 import session from 'express-session';
 import authRoutes from './routes/auth.routes.js';
+import { pool } from './config/db.js';
+import { ejecutarMigraciones } from './database/migrate.js';
+import reportesRoutes from './routes/reportes.routes.js';
 
 if (!process.env.SESSION_SECRET) {
   console.error('Falta SESSION_SECRET en el archivo .env (copia .env.example).');
@@ -33,7 +36,10 @@ app.use(session({
 }));
 
 app.use('/auth', authRoutes);
+app.use('/reportes', reportesRoutes);
 
 app.use((req, res) => res.status(404).json({ mensaje: 'Ruta no encontrada.' }));
+
+await ejecutarMigraciones(pool);
 
 app.listen(PORT, () => console.log(`Servidor en http://localhost:${PORT}`));

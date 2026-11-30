@@ -5,6 +5,7 @@ const ENLACES = {
   usuario: [{ a: '/solicitudes', texto: 'Solicitudes' }],
   administrador: [{ a: '/cobertura', texto: 'Cobertura' }],
 };
+ENLACES.administrador.push({ a: '/reportes', texto: 'Reportes' });
 
 // Barra lateral + contenido. Los módulos 1 y 2 envuelven su pantalla con esto.
 export default function Layout({ children }) {
