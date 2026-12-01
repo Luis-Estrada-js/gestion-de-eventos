@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* ===== Tokens del manual de diseño ===== */
+:root {
+  /* Color */
+  --color-primary: #c2410c;
+  --color-primary-hover: #9a3412;
+  --color-dark: #2b1d16;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #1a2433;
+  --color-muted: #5b6678;
+  --color-border: #dde3ec;
+  --color-border-strong: #aeb8c8;
+  --color-on-dark: #f3e4da;
+  --color-on-dark-muted: #d9c3b5;
+
+  /* Estados */
+  --state-pending-bg: #fef3c7;
+  --state-pending-text: #92400e;
+  --state-assigned-bg: #dbeafe;
+  --state-assigned-text: #1e40af;
+  --state-done-bg: #d1fae5;
+  --state-done-text: #065f46;
+
+  /* Tipografía */
+  --font-base: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-title: 28px;
+  --fs-heading: 22px;
+  --fs-subheading: 18px;
+  --fs-body: 14px;
+  --fs-small: 13px;
+
+  /* Espacio, forma y tamaño */
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 99px;
+  --control-height: 44px;
+  --sidebar-width: 240px;
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: var(--fs-heading);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-primary-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===== Utilidades ===== */
+.text-muted {
+  color: var(--color-muted);
+  font-size: var(--fs-small);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.row--between {
+  justify-content: space-between;
+  align-items: center;
+}

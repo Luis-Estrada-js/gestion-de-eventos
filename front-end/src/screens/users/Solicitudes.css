@@ -1,0 +1,285 @@
+/* ===== Módulo 1 · Solicitudes =====
+   Usa los tokens y clases base de index.css / App.css (.card, .field, .btn, .badge, .notice). */
+
+.sol-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sol-columns {
+  align-items: flex-start;
+}
+
+/* ----- Formulario ----- */
+.sol-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sol-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sol-section + .sol-section {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.sol-section__title {
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+}
+
+.sol-required {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.sol-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.sol-span-2 {
+  grid-column: 1 / -1;
+}
+
+.sol-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.sol-fieldset legend {
+  padding: 0;
+}
+
+/* ----- Selección de públicos ----- */
+.sol-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sol-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-body);
+  cursor: pointer;
+  user-select: none;
+}
+
+.sol-chip:hover {
+  background: var(--color-bg);
+}
+
+.sol-chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sol-chip:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.sol-chip--on {
+  border-color: var(--color-primary);
+  background: var(--state-pending-bg);
+  color: var(--color-dark);
+  font-weight: 600;
+}
+
+/* ----- Programa ----- */
+.sol-program {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sol-program__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px auto;
+  gap: var(--space-2);
+  align-items: end;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+}
+
+.sol-program__wide {
+  grid-column: 1 / -1;
+}
+
+.sol-add {
+  align-self: flex-start;
+}
+
+.sol-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ----- Columna lateral ----- */
+.sol-side {
+  width: 420px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sol-empty {
+  padding: var(--space-3) 0 0;
+}
+
+.sol-request {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.sol-request:first-child {
+  border-top: 0;
+}
+
+.sol-request__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sol-request__title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sol-request__meta {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+.sol-request__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* ----- Detalle ----- */
+.sol-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sol-detail__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sol-detail__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.sol-detail__item dt {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.sol-detail__item dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.sol-detail__item--full {
+  grid-column: 1 / -1;
+}
+
+.sol-detail__list {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 900px) {
+  .sol-side {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .sol-grid,
+  .sol-detail__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-program__row {
+    grid-template-columns: 1fr;
+  }
+
+  .sol-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ----- Mensaje de validación bajo un campo ----- */
+.sol-hint {
+  margin-top: var(--space-1);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: #991b1b;
+}
+
+/* ----- Texto de publicación ----- */
+.sol-textarea-lg {
+  height: 160px;
+}
+
+.sol-counter {
+  margin-top: var(--space-1);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.sol-pre {
+  white-space: pre-wrap;
+}
